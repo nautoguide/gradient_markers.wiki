@@ -2,7 +2,7 @@
 
 ## Using the ASTER_DEM direct
 
-This page explains how I achieved this using POSTGIS and PGPLSQL
+[This page](https://github.com/nautoguide/gradient_markers/wiki/Using-the-ASTER_DEM-direct) explains how I achieved this using POSTGIS and PGPLSQL
 
 ## Using the ASTER_DEM contours
 
