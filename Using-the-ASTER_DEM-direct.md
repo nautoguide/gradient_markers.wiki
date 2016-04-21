@@ -71,3 +71,4 @@ And here is the profile created by using ASTER DEM
 
 The ASTER DEM is too low a resolution and my road string is dropping where it shouldn't as it strays onto a pixel that is effectively a large step down. I needed to take another approach that would smooth out these steps. I tried using bilinear resampling of the DEM but this did not help a lot. I then decided to create contours using goal-contour and this lead to some more PGSQL to add height to line strings from contours.
 
+Read more [here](https://github.com/nautoguide/gradient_markers/wiki/Using-ASTER-DEM-Contours)
