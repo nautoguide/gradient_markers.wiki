@@ -35,4 +35,31 @@ Then I wrote a whole load of tacky PLPGSQL to add Z values to my line strings in
 
 http://blog.mathieu-leplatre.info/drape-lines-on-a-dem-with-postgis.html
 
-Mathieu had nailed almost everything in his third approach and so I nicked his code. But he had made a mistake in his generate_series routine as it did not go to the end of the line string, so I modified it and created a function to add Z values to a DEM
+Mathieu had nailed almost everything in his third approach and so I nicked his code. But he had made a mistake in his generate_series routine as it did not go to the end of the line string, so I modified it and created a function to add Z values to a DEM. The code for this function is [here](https://github.com/nautoguide/gradient_markers/blob/gh-pages/PLPGSQL/add_height_to_line.sql) and you can run it on a set of linestrings as follows:-
+
+```SQL
+DROP table ng_research.threed_roads ;
+
+SELECT id,ng_research.add_height_to_line(wkb_geometry, 'ng_research.aster_dem', 20) INTO ng_research.threed_roads 
+FROM mapping_os_opendata_openmap.road WHERE wkb_geometry && 'BOX(405677 176736,408207 178054)'::BOX2D
+
+```
+
+I used a bounding box to limit the road strings and wrote the results to a table so that I could view them in QGIS. This worked nicely BUT QGIS does not show profiles for lines with Z values. A few hours later I'd written a tacky python plugin to do this. You can find it [here](https://github.com/citizenfish/profileViewer)
+
+Finally I loaded in a GPX file of one of the climbs that I had ridden on my bike. I chose the tracepoints layer of the GPX and then imported it into POSTGIS using the QGIS database manager. Finally I turned it into a line string with Z values as follows:-
+
+```SQL
+WITH CTE AS (
+
+	SELECT ST_Makepoint(ST_X(wkb_geometry),
+	       ST_Y(wkb_geometry),
+	       ele) as point
+	FROM ng_research.commute_points
+            ORDER BY id ASC
+) SELECT ST_MAkeLine(CTE.point) into ng_research.commute_line from CTE
+
+```
+
+Here is the profile of my GPX file
+
