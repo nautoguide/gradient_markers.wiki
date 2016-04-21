@@ -63,3 +63,11 @@ WITH CTE AS (
 
 Here is the profile of my GPX file
 
+![GPX Profile](https://github.com/nautoguide/gradient_markers/blob/gh-pages/GPX%20Profile.png)
+
+And here is the profile created by using ASTER DEM
+
+![ASTER DEM Profile](https://github.com/nautoguide/gradient_markers/blob/gh-pages/ASTER%20DEM%20Profile.png)
+
+The ASTER DEM is too low a resolution and my road string is dropping where it shouldn't as it strays onto a pixel that is effectively a large step down. I needed to take another approach that would smooth out these steps. I tried using bilinear resampling of the DEM but this did not help a lot. I then decided to create contours using goal-contour and this lead to some more PGSQL to add height to line strings from contours.
+
