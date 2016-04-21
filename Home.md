@@ -10,5 +10,5 @@
 
 ## Using Terrain 50 contours and adding gradients
 
-This page explains how I achieved this using POSTGIS and PGPLSQL
+[This page](https://github.com/nautoguide/gradient_markers/wiki/Using-Terrain-50-and-adding-gradients) explains how I achieved this using POSTGIS and PGPLSQL
 
