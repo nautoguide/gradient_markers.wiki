@@ -16,4 +16,4 @@ FROM mapping_os_opendata_openmap.road WHERE wkb_geometry && 'BOX(405677 176736,4
 
 ```
 ![DEM Contours](https://github.com/nautoguide/gradient_markers/blob/gh-pages/DEM%20Contours.png)
-This gave a slightly better result but the dips were still there. So I decided to look at the Terrain 50 contours from Ordnance Survey.
+This gave a slightly better result but the dips were still there. So I decided to look at the Terrain 50 contours from Ordnance Survey. More [here](https://github.com/nautoguide/gradient_markers/wiki/Using-Terrain-50-and-adding-gradients)
