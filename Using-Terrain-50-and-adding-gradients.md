@@ -38,4 +38,14 @@ So, I am getting there. The Terrain 50 approach is the best so far, but not idea
 
 The gradient function also needs work. At the moment it does not space markers and the map could end up cluttered with them on steep hills. I have an idea as to how to do this using a recursive CTE which will find the steepest gradient, then remove a section of road X metres either side of it then keep looking till not road is left. I also need to look at joining road line strings before searching for gradients as we may miss one if a road is split into segments.
 
-ANY HELP GREATY APPRECIATED ;-)
+##Update June 2016
+
+I have improved the whole process using an interpolation mechanism for adding Z values to gradients. This has been coded in the function
+
+[add_height_to_line_contour_V2.sql](https://github.com/nautoguide/gradient_markers/blob/gh-pages/PLPGSQL/add_height_to_line_contour_V2.sql)
+
+This appears to give me a much closer fit to the original GPX profile. I've also written a function to select the best gradient within an area of X to prevent gradient clusters occurring. 
+
+[Gradient spacer](https://github.com/nautoguide/gradient_markers/blob/gh-pages/PLPGSQL/gradient_spacer.sql)
+
+This needs improvement to limit itself to only gradients on a connected line string. Otherwise gradients from adjacent roads could be ignored.
