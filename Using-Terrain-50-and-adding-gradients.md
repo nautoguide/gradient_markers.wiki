@@ -9,7 +9,7 @@ mkdir \tmp\su
 find . -name *_line* -exec mv {} \tmp\su \;
 ```
 
-I then ran the *VECTOR\Data Management Tools\Merge Shapefiles to One* tool to create a single layer which I imported back into postgres using the DB manager tool. YES I KNOW OGR2OGR does this! 
+I then ran the QGIS *VECTOR\Data Management Tools\Merge Shapefiles to One* tool to create a single layer which I imported back into postgres using the DB manager tool. YES I KNOW OGR2OGR does this! 
 
 Finally I added Z values to my line strings with:-
 
