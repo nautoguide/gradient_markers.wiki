@@ -1,6 +1,6 @@
 ##Terrain 50 and Gradients
 
-I downloaded the Terrain 50 data set from the OS Opendata site [here](https://www.ordnancesurvey.co.uk/business-and-government/products/opendata-products.html). This data was a slight pain in the arse as it is split into send loads of shape files. So I unzipped all of the SU area:-
+I downloaded the Terrain 50 data set from the OS Opendata site [here](https://www.ordnancesurvey.co.uk/business-and-government/products/opendata-products.html). This data was a slight pain in the arse as it is split into shed loads of shape files. So I unzipped all of the SU area:-
 
 ```BASH
 cd su
